@@ -1,0 +1,250 @@
+<!-- for the css, create a static folder and css foolder as a subfolder. configure it in settings.py load it as below and link it with your html -->
+{% load static %} 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Adekunle's Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'Home' %}">Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'Home' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'about' %}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1>About Me</h1>
+                    <p class="lead">A unique blend of mechanical engineering foundation with advanced data science capabilities, specializing in energy and power generation solutions.</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <div style="width: 200px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 20px; margin: 0 auto; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px);">
+                        <i class="fas fa-industry" style="font-size: 5rem; color: white;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6">
+                    {% for about in aboutme %}
+                    <h3 class="h4 mb-3">Professional Background</h3>
+                    <p class="text-muted">{{about.professional_background}}</p>
+                    
+                    <h3 class="h4 mb-3 mt-4">Vision & Goals</h3>
+                    <p class="text-muted">{{about.vision_goals}}</p>
+                    {% endfor %}
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-center">
+                        <div style="width: 100%; max-width: 400px; height: 300px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 20px; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <div class="text-white text-center">
+                                <i class="fas fa-lightbulb" style="font-size: 4rem; margin-bottom: 1rem;"></i>
+                                <h4>Innovation Driven</h4>
+                                <p>Combining traditional engineering with modern AI</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mb-5">
+                <h2 class="section-title">Technical Expertise</h2>
+            </div>
+            
+            <div class="row">
+                {% for tech in techexps %}
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-card fade-in">
+                        <div class="skill-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4>{{tech.title}}</h4>
+                        <p class="text-muted">{{tech.description}}</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">{{tech.tool1}}</span>
+                            <span class="skill-tag">{{tech.tool2}}</span>
+                            <span class="skill-tag">{{tech.tool3}}</span>
+                            <span class="skill-tag">{{tech.tool4}}</span>
+                            <span class="skill-tag">{{tech.tool5}}</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 10px;" >Updated: {{tech.updated_at}}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            
+
+                <!-- <div class="col-lg-4 col-md-6">
+                    <div class="skill-card fade-in">
+                        <div class="skill-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h4>Data Analysis</h4>
+                        <p class="text-muted">Advanced data manipulation and analysis capabilities for extracting meaningful insights from complex datasets.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">NumPy</span>
+                            <span class="skill-tag">Pandas</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">Power BI</span>
+                            <span class="skill-tag">Tableau</span>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- <div class="col-lg-4 col-md-6">
+                    <div class="skill-card fade-in">
+                        <div class="skill-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Machine Learning</h4>
+                        <p class="text-muted">Implementing AI solutions for predictive maintenance, optimization, and intelligent system development.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">TensorFlow</span>
+                            <span class="skill-tag">ML Algorithms</span>
+                            <span class="skill-tag">Predictive Models</span>
+                            <span class="skill-tag">AI Deployment</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-card fade-in">
+                        <div class="skill-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h4>Mechanical Engineering</h4>
+                        <p class="text-muted">Strong foundation in mechanical principles with practical experience in power generation systems.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Mechanical Design</span>
+                            <span class="skill-tag">System Analysis</span>
+                            <span class="skill-tag">Engineering Principles</span>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- <div class="col-lg-4 col-md-6">
+                    <div class="skill-card fade-in">
+                        <div class="skill-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4>Generator Expertise</h4>
+                        <p class="text-muted">Specialized knowledge in generator systems, from repair and maintenance to sales and technical consultancy.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Portable Generators</span>
+                            <span class="skill-tag">Diesel Generators</span>
+                            <span class="skill-tag">Repair & Maintenance</span>
+                            <span class="skill-tag">Technical Consultancy</span>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- <div class="col-lg-4 col-md-6">
+                    <div class="skill-card fade-in">
+                        <div class="skill-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4>Sustainable Energy</h4>
+                        <p class="text-muted">Focus on sustainable energy solutions and renewable resources for efficient power generation systems.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Energy Efficiency</span>
+                            <span class="skill-tag">Sustainability</span>
+                            <span class="skill-tag">Renewable Resources</span>
+                            <span class="skill-tag">Smart Systems</span>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+
+            
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div style="background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                        <h3 class="mb-3">Ready to Collaborate?</h3>
+                        <p class="text-muted mb-4">I'm always interested in discussing innovative projects that combine engineering expertise with data-driven solutions.</p>
+                        <a href="contact.html" class="btn btn-primary">
+                            <i class="fas fa-envelope me-2"></i>Get In Touch
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p>&copy; 2024 Adekunle David. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0.1s';
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all skill cards
+        document.querySelectorAll('.skill-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

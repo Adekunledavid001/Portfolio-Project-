@@ -1,0 +1,20 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+Work1env/
+
+# SQLite database
+db.sqlite3
+
+# Logs
+*.log
+
+# Environment variables
+*.Work1env
+
+# IDE/editor settings
+.vscode/
+.idea/
